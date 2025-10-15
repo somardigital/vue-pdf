@@ -5,9 +5,10 @@
 
 	if ( import.meta.env.VUE_ENV !== 'server' ) {
 
-		var pdfjsWrapper = require('./pdfjsWrapper.js').default;
-		var PDFJS = require('pdfjs-dist/es5/build/pdf.js');
-		var component = componentFactory(pdfjsWrapper(PDFJS));
+		import pdfjsWrapper from './pdfjsWrapper.js';
+		import PDFJS from 'pdfjs-dist/es5/build/pdf.js';
+		
+        var component = componentFactory(pdfjsWrapper(PDFJS));
 	} else {
 
 		var component = componentFactory({});
